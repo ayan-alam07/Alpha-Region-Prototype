@@ -1,0 +1,112 @@
+/* =========================================================
+   tables.css
+   ========================================================= */
+
+.table-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.table-card__scroll {
+  overflow-x: auto;
+  flex: 1;
+}
+
+.data-table {
+  font-size: var(--fs-caption);
+}
+
+.data-table thead th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  padding: 0 10px 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--transition-fast);
+}
+
+.data-table thead th:hover {
+  color: var(--color-text-primary);
+}
+
+.data-table thead th::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.3;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.data-table thead th[data-sort="none"]::after {
+  display: none;
+}
+
+.data-table thead th.is-sorted-asc::after {
+  opacity: 1;
+  transform: rotate(-135deg);
+}
+
+.data-table thead th.is-sorted-desc::after {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+
+.data-table tbody td {
+  padding: 10px 10px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.data-table tbody tr {
+  transition: background var(--transition-fast),transform var(--transition-fast);
+}
+
+.data-table tbody tr:hover {
+  background: var(--color-muted-bg);
+  transform: scale(1.003);
+}
+
+.trend-up {
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.trend-down {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge--high {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.badge--medium {
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.badge--low {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+}

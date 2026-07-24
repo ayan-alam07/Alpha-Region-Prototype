@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alpha Region | Geopolitical Market Predictor</title>
+<meta name="description" content="Enterprise geopolitical risk and market impact dashboard." />
+
+<!-- Google Font: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- CSS -->
+<link rel="stylesheet" href="css/reset.css" />
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/sidebar.css" />
+<link rel="stylesheet" href="css/header.css" />
+<link rel="stylesheet" href="css/cards.css" />
+<link rel="stylesheet" href="css/tables.css" />
+<link rel="stylesheet" href="css/charts.css" />
+<link rel="stylesheet" href="css/animations.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar__logo">
+    <span class="sidebar__logo-icon" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 2L26 24H2L14 2Z" fill="url(#logoGradient)"/>
+        <path d="M14 9L19.5 19H8.5L14 9Z" fill="#1D2330"/>
+        <defs>
+          <linearGradient id="logoGradient" x1="2" y1="2" x2="26" y2="24" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#4F6EF7"/>
+            <stop offset="1" stop-color="#6D8EFF"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </span>
+    <span class="sidebar__logo-text">ALPHA<br/>REGION</span>
+  </div>
+
+  <nav class="sidebar__nav" aria-label="Primary">
+    <div class="sidebar__group">
+      <p class="sidebar__group-title">Main</p>
+      <ul class="sidebar__list">
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link sidebar__link--active" data-nav="dashboard">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="sidebar__label">Dashboard</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="watchlist">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3.5L10.7 7.1L14.7 7.6L11.8 10.3L12.6 14.3L9 12.3L5.4 14.3L6.2 10.3L3.3 7.6L7.3 7.1L9 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="sidebar__label">Watchlist</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="alerts">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2.5C6.5 2.5 5 4.3 5 6.8V9.5L3.5 12H14.5L13 9.5V6.8C13 4.3 11.5 2.5 9 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.3 14.5C7.6 15.2 8.2 15.7 9 15.7C9.8 15.7 10.4 15.2 10.7 14.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="sidebar__label">Alerts</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="reports">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3.5" y="2.5" width="11" height="13" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 6.5H11.5M6.5 9.5H11.5M6.5 12.5H9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="sidebar__label">Reports</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar__group">
+      <p class="sidebar__group-title">Analysis</p>
+      <ul class="sidebar__list">
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="geopolitical-map">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 9H15.5M9 2.5C10.8 4.4 11.7 6.6 11.7 9C11.7 11.4 10.8 13.6 9 15.5C7.2 13.6 6.3 11.4 6.3 9C6.3 6.6 7.2 4.4 9 2.5Z" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="sidebar__label">Geopolitical Map</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="market-impact">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2.5 14.5L6.5 9.5L9.5 12L15.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 4.5H15.5V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="sidebar__label">Market Impact</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="sector-predictions">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2.5V9L13.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="sidebar__label">Sector Predictions</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="scenario-builder">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="4" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="4" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="7" y="10.5" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 8V9.5C4.5 10.3 5.2 11 6 11H7M13.5 8V9.5C13.5 10.3 12.8 11 12 11H11" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="sidebar__label">Scenario Builder</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar__group">
+      <p class="sidebar__group-title">Data</p>
+      <ul class="sidebar__list">
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="indicators">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 14V9M7 14V4M11 14V10.5M15 14V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="sidebar__label">Indicators</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="news-feed">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 6.5H12.5M5.5 9H12.5M5.5 11.5H9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="sidebar__label">News Feed</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="data-explorer">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 15.5L11.8 11.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="sidebar__label">Data Explorer</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar__group">
+      <p class="sidebar__group-title">Settings</p>
+      <ul class="sidebar__list">
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="preferences">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="2.3" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.7V4.3M9 13.7V15.3M15.3 9H13.7M4.3 9H2.7M13.3 4.7L12.2 5.8M5.8 12.2L4.7 13.3M13.3 13.3L12.2 12.2M5.8 5.8L4.7 4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="sidebar__label">Preferences</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="subscriptions">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="4.5" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 7.5H15.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="sidebar__label">Subscriptions</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-nav="api-access">
+            <span class="sidebar__icon">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6.5 12L2.5 8L6.5 4M11.5 4L15.5 8L11.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="sidebar__label">API Access</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="sidebar__profile" id="profileToggle" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+    <img class="sidebar__avatar" src="https://i.pravatar.cc/64?img=13" alt="Alex Morgan avatar" />
+    <div class="sidebar__profile-text">
+      <p class="sidebar__profile-name">Alex Morgan</p>
+      <p class="sidebar__profile-plan">Premium Plan</p>
+    </div>
+    <span class="sidebar__profile-caret">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9L10.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </div>
+</aside>
+
+<div class="sidebar__overlay" id="sidebarOverlay"></div>
+
+<!-- ===================== MAIN CONTENT ===================== -->
+<div class="main">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <div class="header__left">
+      <button class="header__hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 6H19M3 11H19M3 16H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div>
+        <h1 class="header__title">Dashboard</h1>
+        <p class="header__subtitle">Geopolitical Market Predictor</p>
+      </div>
+    </div>
+    <div class="header__right">
+      <span class="header__time" id="utcClock">--:-- UTC</span>
+      <button class="header__icon-btn" id="notifBtn" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3C7.24 3 5.4 5.1 5.4 7.9V11L3.6 14H16.4L14.6 11V7.9C14.6 5.1 12.76 3 10 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 16C8.3 16.9 9.05 17.5 10 17.5C10.95 17.5 11.7 16.9 12 16" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="header__icon-dot"></span>
+      </button>
+      <button class="header__icon-btn" id="profileBtn" aria-label="User profile">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 16.5C4.6 13.7 7 12 10 12C13 12 15.4 13.7 16.5 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== DASHBOARD CONTENT ===================== -->
+  <main class="dashboard" id="dashboardContent">
+
+    <!-- Historical Event Dropdown -->
+    <div class="history-dropdown card">
+
+     <div class="history-dropdown__left">
+         <label for="historySelect">Historical Event</label>
+
+         <select id="historySelect">
+             <option selected>Select Historical Event</option>
+             <option>Russia–Ukraine War (2022)</option>
+             <option>Israel–Hamas Conflict (2023)</option>
+             <option>COVID-19 Pandemic (2020)</option>
+             <option>US–China Trade War (2018)</option>
+             <option>Suez Canal Blockage (2021)</option>
+             <option>Gulf War (1990)</option>
+         </select>
+     </div>
+    </div>
+
+    <!-- Top row: KPI cards + trend chart (left) / heatmap (right, spans both) -->
+    <section class="grid-top" aria-label="Key metrics">
+      <div class="grid-top__left">
+      <div class="kpi-row">
+
+        <article class="card kpi-card" data-counter="62" data-suffix="/100">
+          <header class="kpi-card__head">
+            <span class="kpi-card__title">Global Risk Score</span>
+            <span class="card__info" tabindex="0" data-tooltip="Composite score of global geopolitical risk, 0–100.">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.2V10.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.3" r="0.7" fill="currentColor"/></svg>
+            </span>
+          </header>
+          <div class="kpi-card__value-row">
+            <span class="kpi-card__value"><span class="js-counter">0</span></span>
+            <span class="kpi-card__unit">/100</span>
+          </div>
+          <p class="kpi-card__tag kpi-card__tag--warning">High Risk</p>
+          <div class="kpi-card__spark" data-spark="orange">
+            <svg viewBox="0 0 140 40" preserveAspectRatio="none" class="sparkline">
+              <polyline points="0,28 15,26 30,30 45,24 60,27 75,20 90,25 105,18 120,22 140,15" fill="none" stroke="#F59E0B" stroke-width="2"/>
+            </svg>
+          </div>
+          <p class="kpi-card__foot">7D Change: <span class="kpi-card__foot-value kpi-card__foot-value--up">+5</span></p>
+        </article>
+
+        <article class="card kpi-card" data-counter="28">
+          <header class="kpi-card__head">
+            <span class="kpi-card__title">Markets Impacted</span>
+            <span class="card__info" tabindex="0" data-tooltip="Number of national markets currently affected.">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.2V10.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.3" r="0.7" fill="currentColor"/></svg>
+            </span>
+          </header>
+          <div class="kpi-card__value-row">
+            <span class="kpi-card__value"><span class="js-counter">0</span></span>
+          </div>
+          <p class="kpi-card__tag kpi-card__tag--info">Countries</p>
+          <div class="kpi-card__spark" data-spark="blue">
+            <svg viewBox="0 0 140 40" preserveAspectRatio="none" class="sparkline">
+              <polyline points="0,25 15,27 30,22 45,26 60,21 75,24 90,19 105,23 120,17 140,20" fill="none" stroke="#4F6EF7" stroke-width="2"/>
+            </svg>
+          </div>
+          <p class="kpi-card__foot">7D Change: <span class="kpi-card__foot-value kpi-card__foot-value--up">+7</span></p>
+        </article>
+
+        <article class="card kpi-card" data-counter="12">
+          <header class="kpi-card__head">
+            <span class="kpi-card__title">Active Alerts</span>
+            <span class="card__info" tabindex="0" data-tooltip="Currently open, unresolved alerts.">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.2V10.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.3" r="0.7" fill="currentColor"/></svg>
+            </span>
+          </header>
+          <div class="kpi-card__value-row">
+            <span class="kpi-card__value"><span class="js-counter">0</span></span>
+          </div>
+          <p class="kpi-card__tag kpi-card__tag--danger">High Priority</p>
+          <div class="kpi-card__spark" data-spark="blue">
+            <svg viewBox="0 0 140 40" preserveAspectRatio="none" class="sparkline">
+              <polyline points="0,24 15,26 30,23 45,27 60,22 75,25 90,20 105,24 120,19 140,22" fill="none" stroke="#4F6EF7" stroke-width="2"/>
+            </svg>
+          </div>
+          <p class="kpi-card__foot">7D Change: <span class="kpi-card__foot-value kpi-card__foot-value--up">+3</span></p>
+        </article>
+
+        <article class="card kpi-card" data-counter="7">
+          <header class="kpi-card__head">
+            <span class="kpi-card__title">Predicted Events</span>
+            <span class="card__info" tabindex="0" data-tooltip="Model-predicted events in the next 30 days.">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.2V10.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.3" r="0.7" fill="currentColor"/></svg>
+            </span>
+          </header>
+          <div class="kpi-card__value-row">
+            <span class="kpi-card__value"><span class="js-counter">0</span></span>
+          </div>
+          <p class="kpi-card__tag kpi-card__tag--muted">Next 30 Days</p>
+          <div class="kpi-card__spark" data-spark="blue">
+            <svg viewBox="0 0 140 40" preserveAspectRatio="none" class="sparkline">
+              <polyline points="0,26 15,24 30,27 45,23 60,25 75,21 90,24 105,20 120,23 140,18" fill="none" stroke="#4F6EF7" stroke-width="2"/>
+            </svg>
+          </div>
+          <p class="kpi-card__foot">7D Change: <span class="kpi-card__foot-value kpi-card__foot-value--up">+3</span></p>
+        </article>
+
+      </div>
+
+      <article class="card chart-card">
+        <header class="card__header">
+          <div class="card__header-title-group">
+            <h2 class="card__title">Global Risk Score Trend</h2>
+            <span class="card__info" tabindex="0" data-tooltip="Historical trend of the composite global risk score.">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.2V10.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.3" r="0.7" fill="currentColor"/></svg>
+            </span>
+          </div>
+          <div class="chart-card__filters" role="tablist" aria-label="Time range">
+            <button class="chart-card__filter chart-card__filter--active" data-range="7D" role="tab" aria-selected="true">7D</button>
+            <button class="chart-card__filter" data-range="30D" role="tab" aria-selected="false">30D</button>
+            <button class="chart-card__filter" data-range="90D" role="tab" aria-selected="false">90D</button>
+            <button class="chart-card__filter" data-range="1Y" role="tab" aria-selected="false">1Y</button>
+          </div>
+        </header>
+        <div class="chart-card__chart-wrap">
+          <canvas id="trendChart" height="230" aria-label="Global risk score trend chart" role="img"></canvas>
+        </div>
+      </article>
+      </div>
+
+      <div class="grid-top__right">
+      <article class="card heatmap-card">
+        <header class="card__header">
+          <h2 class="card__title">Global Risk Heatmap</h2>
+          <span class="card__info" tabindex="0" data-tooltip="Relative geopolitical risk by country.">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.2V10.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.3" r="0.7" fill="currentColor"/></svg>
+          </span>
+        </header>
+        <div class="heatmap-card__map-wrap">
+          <div class="heatmap-card__zoom">
+            <button class="heatmap-card__zoom-btn" id="zoomIn" aria-label="Zoom in">+</button>
+            <button class="heatmap-card__zoom-btn" id="zoomOut" aria-label="Zoom out">&minus;</button>
+          </div>
+          <div id="worldMap" class="heatmap-card__svg-wrap"></div>
+        </div>
+        <div class="heatmap-card__legend">
+          <span class="heatmap-card__legend-label">Low Risk</span>
+          <span class="heatmap-card__legend-bar"></span>
+          <span class="heatmap-card__legend-label">High Risk</span>
+        </div>
+      </article>
+      </div>
+    </section>
+  </main>
+  
+    <!-- Bottom row: 3 tables -->
+    <section class="grid-bottom" aria-label="Details">
+
+      <article class="card table-card">
+        <header class="card__header">
+          <h2 class="card__title">Sector Impact Predictions</h2>
+          <span class="card__info" tabindex="0" data-tooltip="Predicted market impact by sector.">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.2V10.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.3" r="0.7" fill="currentColor"/></svg>
+          </span>
+        </header>
+        <div class="table-card__scroll">
+          <table class="data-table" data-table="sector">
+            <thead>
+              <tr>
+                <th data-sort="text">Sector</th>
+                <th data-sort="number">Impact Score</th>
+                <th data-sort="none">Trend</th>
+                <th data-sort="number">Confidence</th>
+                <th data-sort="text">Time Horizon</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Energy</td><td>78</td><td class="trend-up">&#8593;</td><td>72%</td><td>1-3 Months</td></tr>
+              <tr><td>Technology</td><td>65</td><td class="trend-up">&#8593;</td><td>68%</td><td>1-3 Months</td></tr>
+              <tr><td>Financial Services</td><td>58</td><td class="trend-up">&#8593;</td><td>64%</td><td>1-3 Months</td></tr>
+              <tr><td>Industrials</td><td>52</td><td class="trend-down">&#8595;</td><td>60%</td><td>1-3 Months</td></tr>
+              <tr><td>Consumer Goods</td><td>45</td><td class="trend-down">&#8595;</td><td>55%</td><td>1-3 Months</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a href="#" class="card__link">View all sectors &rarr;</a>
+      </article>
+
+      <article class="card table-card">
+        <header class="card__header">
+          <h2 class="card__title">Top Risk Drivers</h2>
+          <span class="card__info" tabindex="0" data-tooltip="Leading contributors to the current risk score.">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.2V10.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.3" r="0.7" fill="currentColor"/></svg>
+          </span>
+        </header>
+        <div class="table-card__scroll">
+          <table class="data-table" data-table="drivers">
+            <thead>
+              <tr>
+                <th data-sort="text">Risk Driver</th>
+                <th data-sort="text">Impact</th>
+                <th data-sort="number">Probability</th>
+                <th data-sort="none">Trend</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>US-China Relations</td><td><span class="badge badge--high">High</span></td><td>75%</td><td class="trend-up">&#8593;</td></tr>
+              <tr><td>Energy Supply Disruption</td><td><span class="badge badge--high">High</span></td><td>65%</td><td class="trend-up">&#8593;</td></tr>
+              <tr><td>Inflation Persistence</td><td><span class="badge badge--medium">Medium</span></td><td>60%</td><td class="trend-up">&#8593;</td></tr>
+              <tr><td>Cyber Security Threats</td><td><span class="badge badge--medium">Medium</span></td><td>55%</td><td class="trend-up">&#8593;</td></tr>
+              <tr><td>Regulatory Changes</td><td><span class="badge badge--medium">Medium</span></td><td>50%</td><td class="trend-down">&#8595;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a href="#" class="card__link">View all risk drivers &rarr;</a>
+      </article>
+
+      <article class="card alerts-card">
+        <header class="card__header">
+          <h2 class="card__title">Recent Alerts</h2>
+          <span class="card__info" tabindex="0" data-tooltip="Most recent alerts across all monitored regions.">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.2V10.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.3" r="0.7" fill="currentColor"/></svg>
+          </span>
+        </header>
+        <ul class="alerts-list">
+          <li class="alerts-list__item">
+            <span class="alerts-list__dot alerts-list__dot--danger"></span>
+            <span class="alerts-list__text">High risk escalation in Taiwan Strait</span>
+            <span class="alerts-list__time">2h ago</span>
+          </li>
+          <li class="alerts-list__item">
+            <span class="alerts-list__dot alerts-list__dot--danger"></span>
+            <span class="alerts-list__text">Energy supply disruption probability increase</span>
+            <span class="alerts-list__time">4h ago</span>
+          </li>
+          <li class="alerts-list__item">
+            <span class="alerts-list__dot alerts-list__dot--warning"></span>
+            <span class="alerts-list__text">New trade restrictions announced</span>
+            <span class="alerts-list__time">6h ago</span>
+          </li>
+          <li class="alerts-list__item">
+            <span class="alerts-list__dot alerts-list__dot--warning"></span>
+            <span class="alerts-list__text">Central bank policy divergence</span>
+            <span class="alerts-list__time">8h ago</span>
+          </li>
+          <li class="alerts-list__item">
+            <span class="alerts-list__dot alerts-list__dot--warning"></span>
+            <span class="alerts-list__text">Cyber attack on financial institutions</span>
+            <span class="alerts-list__time">12h ago</span>
+          </li>
+        </ul>
+        <a href="#" class="card__link">View all alerts &rarr;</a>
+      </article>
+
+    </section>
+  </main>
+</div>
+
+<!-- Tooltip root -->
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<!-- Notification panel -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel__header">
+    <span>Notifications</span>
+    <button class="notif-panel__clear" id="notifClear">Clear all</button>
+  </div>
+  <ul class="notif-panel__list" id="notifList"></ul>
+</div>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+</div>
+
+<!-- JS -->
+<script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/table.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* =========================================================
+   charts.css — canvas chart & svg map styling
+   ========================================================= */
+
+#trendChart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--color-sidebar);
+  color: var(--color-text-inverse);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transform: translate(-50%, -130%);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  z-index: 20;
+}
+
+.chart-tooltip--visible {
+  opacity: 1;
+}
+
+/* World map country styling */
+.map-country {
+  stroke: var(--color-card);
+  stroke-width: 0.6;
+  transition: fill var(--transition-fast), stroke var(--transition-fast);
+  cursor: pointer;
+}
+
+.map-country:hover {
+  stroke: var(--color-text-primary);
+  stroke-width: 1;
+}
+
+.map-marker {
+  fill: var(--color-warning);
+  stroke: var(--color-card);
+  stroke-width: 1.5;
+}
